@@ -1,0 +1,38 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+typedef struct Account {
+    int acc_no;
+    char name[100];
+    float balance;
+    struct Account* next;
+} Account;
+
+Account* head = NULL;
+int acc_counter = 0;     // AUTO ACCOUNT NUMBER COUNTER
+
+// Create new account
+Account* create_account(Account* head) {
+    Account* new_acc = (Account*)malloc(sizeof(Account));
+
+    new_acc->acc_no = ++acc_counter;       // AUTO SERIAL
+    printf("Generated Account Number: %d\n", new_acc->acc_no);
+
+    printf("Enter Name: ");
+    scanf(" %[^\n]", new_acc->name);
+
+    printf("Enter Initial Balance: ");
+    scanf("%f", &new_acc->balance);
+
+    new_acc->next = head;
+
+    printf("✅ Account Created Successfully!\n");
+    return new_acc;
+}
+
+// Display all accounts
+void display_accounts(Account* head) {
+    Account* temp = head;
+    printf("\n--- Account List ---\n");
+    while
